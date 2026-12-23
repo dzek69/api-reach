@@ -1,8 +1,10 @@
-type RequireParamsIfDefined<Pr> = Pr extends undefined ? { params?: never } : { params: Pr };
-type RequireBodyIfDefined<Bd> = Bd extends undefined ? { body?: never } : { body: Bd };
-type RequireBodyTypeIfDefined<Bt> = Bt extends undefined ? { bodyType?: never } : { bodyType: Bt };
-type RequireQueryIfDefined<Qr> = Qr extends undefined ? { query?: never } : { query: Qr };
-type RequireHeadersIfDefined<Hd> = Hd extends undefined ? { headers?: never } : { headers: Hd };
+// Conditions split unions. `All` is the whole one, without it a value typed as `A | B` would match neither `{ body: A }`
+// nor `{ body: B }`
+type RequireParamsIfDefined<Pr, All = Pr> = Pr extends undefined ? { params?: never } : { params: All };
+type RequireBodyIfDefined<Bd, All = Bd> = Bd extends undefined ? { body?: never } : { body: All };
+type RequireBodyTypeIfDefined<Bt, All = Bt> = Bt extends undefined ? { bodyType?: never } : { bodyType: All };
+type RequireQueryIfDefined<Qr, All = Qr> = Qr extends undefined ? { query?: never } : { query: All };
+type RequireHeadersIfDefined<Hd, All = Hd> = Hd extends undefined ? { headers?: never } : { headers: All };
 
 type ParamsType<T> = T extends { params: infer R } ? R : undefined;
 type BodyType<T> = T extends { body: infer R } ? R : undefined;
